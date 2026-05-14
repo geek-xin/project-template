@@ -1,0 +1,39 @@
+# Maven
+target/
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Claude Code (local only)
+.claude/settings.local.json
+
+# Temporary
+*.tmp
+*.swp
+*.bak
+*~
+# Test projects generated from archetype
+test-*/
