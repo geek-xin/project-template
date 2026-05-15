@@ -15,7 +15,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -37,8 +36,6 @@ public class ${entity}ServiceImpl implements ${entity}Service {
     public ${entity}Vo create(${entity}Vm vm) {
         ${entity}Entity entity = new ${entity}Entity();
         BeanUtils.copyProperties(vm, entity);
-        entity.setCreatedAt(LocalDateTime.now());
-        entity.setUpdatedAt(LocalDateTime.now());
         mapper.insert(entity);
         log.info("创建${entity}成功: id={}", entity.getId());
         return toVo(entity);
@@ -52,7 +49,6 @@ public class ${entity}ServiceImpl implements ${entity}Service {
             throw new BusinessException(ErrorCodeEnum.NOT_FOUND, "${entity}不存在: id=" + id);
         }
         BeanUtils.copyProperties(vm, entity, "id", "createdAt");
-        entity.setUpdatedAt(LocalDateTime.now());
         mapper.updateById(entity);
         log.info("更新${entity}成功: id={}", id);
         return toVo(entity);
@@ -90,6 +86,12 @@ public class ${entity}ServiceImpl implements ${entity}Service {
         return voPage;
     }
 
+    /**
+     * Entity → VO 转换。
+     *
+     * @param entity 数据库实体
+     * @return 视图对象
+     */
     private ${entity}Vo toVo(${entity}Entity entity) {
         ${entity}Vo vo = new ${entity}Vo();
         BeanUtils.copyProperties(entity, vo);

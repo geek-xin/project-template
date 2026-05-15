@@ -6,6 +6,9 @@
     <select id="selectPage" resultType="${package}.web.model.entity.${entity}Entity">
         SELECT * FROM ${tableName}
         WHERE is_deleted = 0
+        <if test="keyword != null and keyword != ''">
+            AND name LIKE CONCAT('%', #{keyword}, '%')
+        </if>
         ORDER BY created_at DESC
     </select>
 

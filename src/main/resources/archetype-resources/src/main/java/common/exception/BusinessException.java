@@ -3,6 +3,7 @@ package ${package}.common.exception;
 import ${package}.common.enums.ErrorCodeEnum;
 import lombok.Getter;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -12,14 +13,14 @@ import java.io.Serializable;
  * @author geek
  * @version 1.0.0
  */
-@Getter
 public class BusinessException extends RuntimeException implements Serializable {
 
-    /** 错误码。 */
-    private final int code;
+    @Serial
+    private static final long serialVersionUID = 1L;
 
-    /** 错误消息。 */
-    private final String message;
+    /** 错误码。 */
+    @Getter
+    private final int code;
 
     /**
      * 使用错误码枚举构造业务异常。
@@ -29,18 +30,17 @@ public class BusinessException extends RuntimeException implements Serializable 
     public BusinessException(ErrorCodeEnum errorCode) {
         super(errorCode.getMessage());
         this.code = errorCode.getCode();
-        this.message = errorCode.getMessage();
     }
 
     /**
      * 使用错误码枚举和自定义详情构造业务异常。
+     * getMessage() 返回格式："{errorCode消息}: {detail}"。
      *
      * @param errorCode 错误码枚举
-     * @param detail    错误详情
+     * @param detail    自定义错误详情
      */
     public BusinessException(ErrorCodeEnum errorCode, String detail) {
-        super(detail);
+        super(errorCode.getMessage() + ": " + detail);
         this.code = errorCode.getCode();
-        this.message = errorCode.getMessage();
     }
 }

@@ -29,8 +29,8 @@ public class SwaggerConfig {
                         .description("基于 Spring Boot 3.x 的企业级后端服务 API 文档")
                         .version("${version}")
                         .contact(new Contact()
-                                .name("geek")
-                                .email("geek@example.com"))
+                                .name("${company}")
+                                .email("${company}@example.com"))
                         .license(new License()
                                 .name("Apache 2.0")
                                 .url("https://www.apache.org/licenses/LICENSE-2.0")));

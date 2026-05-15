@@ -1,6 +1,7 @@
 #set( $D = '$' )
 package ${package}.config;
 
+import ${package}.common.constants.CommonConstants;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,6 +26,7 @@ import java.util.Map;
 @EnableKafka
 public class KafkaConfig {
 
+    /** Kafka 集群地址（可通过 application.yml 覆盖）。 */
     @Value("${D}{spring.kafka.bootstrap-servers:localhost:9092}")
     private String bootstrapServers;
 
@@ -40,7 +42,7 @@ public class KafkaConfig {
         configProps.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
         configProps.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, JsonSerializer.class);
         configProps.put(ProducerConfig.ACKS_CONFIG, "all");
-        configProps.put(ProducerConfig.RETRIES_CONFIG, 3);
+        configProps.put(ProducerConfig.RETRIES_CONFIG, CommonConstants.MAX_RETRY_COUNT);
         return new DefaultKafkaProducerFactory<>(configProps);
     }
 

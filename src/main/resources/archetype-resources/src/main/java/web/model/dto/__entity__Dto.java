@@ -2,6 +2,7 @@ package ${package}.web.model.dto;
 
 import lombok.Data;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -14,8 +15,17 @@ import java.time.LocalDateTime;
 @Data
 public class ${entity}Dto implements Serializable {
 
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /** 主键。 */
     private Long id;
+
     // TODO 在此处添加业务字段
+
+    /** 创建时间。 */
     private LocalDateTime createdAt;
+
+    /** 更新时间。 */
     private LocalDateTime updatedAt;
 }

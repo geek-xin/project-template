@@ -1,6 +1,6 @@
-#set( $symbol_pound = '#' )
-#set( $symbol_dollar = '$' )
-#set( $symbol_escape = '\' )
+#set( $P = '#' )
+#set( $D = '$' )
+#set( $E = '\' )
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -41,14 +41,14 @@
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-boot-starter</artifactId>
-            <version>${symbol_dollar}{mybatis-plus.version}</version>
+            <version>${D}{mybatis-plus.version}</version>
         </dependency>
 
         <!-- MySQL Driver -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
-            <version>${symbol_dollar}{mysql-connector.version}</version>
+            <version>${D}{mysql-connector.version}</version>
             <scope>runtime</scope>
         </dependency>
 
@@ -75,7 +75,7 @@
         <dependency>
             <groupId>org.redisson</groupId>
             <artifactId>redisson-spring-boot-starter</artifactId>
-            <version>${symbol_dollar}{redisson.version}</version>
+            <version>${D}{redisson.version}</version>
         </dependency>
 
         <!-- Kafka -->
@@ -88,19 +88,19 @@
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
-            <version>${symbol_dollar}{flyway.version}</version>
+            <version>${D}{flyway.version}</version>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-mysql</artifactId>
-            <version>${symbol_dollar}{flyway.version}</version>
+            <version>${D}{flyway.version}</version>
         </dependency>
 
         <!-- SpringDoc OpenAPI -->
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>${symbol_dollar}{springdoc.version}</version>
+            <version>${D}{springdoc.version}</version>
         </dependency>
 
         <!-- Test -->
@@ -156,13 +156,13 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <source>${symbol_dollar}{java.version}</source>
-                    <target>${symbol_dollar}{java.version}</target>
+                    <source>${D}{java.version}</source>
+                    <target>${D}{java.version}</target>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
-                            <version>${symbol_dollar}{lombok.version}</version>
+                            <version>${D}{lombok.version}</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
