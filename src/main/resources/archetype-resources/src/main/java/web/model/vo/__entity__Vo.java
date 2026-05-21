@@ -25,6 +25,10 @@ public class ${entity}Vo implements Serializable {
     @Schema(description = "ID")
     private Long id;
 
+    /** 名称。 */
+    @Schema(description = "名称")
+    private String name;
+
     // TODO 在此处添加业务字段
 
     /** 创建时间。 */

@@ -21,6 +21,9 @@ public class ${entity}Dto implements Serializable {
     /** 主键。 */
     private Long id;
 
+    /** 名称。 */
+    private String name;
+
     // TODO 在此处添加业务字段
 
     /** 创建时间。 */

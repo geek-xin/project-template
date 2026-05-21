@@ -79,7 +79,7 @@ Archetype 模板文件中使用变量占位符，在生成项目时由用户输�
 │   │   ├── src/
 │   │   │   ├── main/
 │   │   │   │   ├── java/__packageInPathFormat__/
-│   │   │   │   │   ├── __artifactId__Application.java        # 启动类模板
+│   │   │   │   │   ├── Application.java                       # 启动类模板
 │   │   │   │   │   ├── config/
 │   │   │   │   │   │   ├── MybatisPlusConfig.java            # 分页插件、乐观锁
 │   │   │   │   │   │   ├── RedisConfig.java                  # Redis 序列化配置

@@ -93,8 +93,8 @@ public class ${entity}Controller {
     @Operation(summary = "分页查询${entity}")
     @GetMapping
     public Result<PageResult<${entity}Vo>> page(
-            @RequestParam(defaultValue = "1") @Min(1) int page,
-            @RequestParam(defaultValue = "20") @Min(1) @Max(CommonConstants.MAX_SIZE) int size,
+            @RequestParam(defaultValue = "1") @Min(1) @Parameter(description = "页码（从 1 开始）") int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(CommonConstants.MAX_SIZE) @Parameter(description = "每页记录数") int size,
             @Parameter(description = "搜索关键词") @RequestParam(required = false) String keyword) {
         IPage<${entity}Vo> voPage = service.page(page, size, keyword);
         return Result.success(PageResult.of(voPage));

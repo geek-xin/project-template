@@ -30,7 +30,10 @@ public class ${entity}Entity implements Serializable {
     private Long id;
 
     // --- 业务字段 ---
-    // TODO 在此处添加业务字段
+    /** 名称。 */
+    private String name;
+
+    // TODO 在此处添加更多业务字段
 
     /** 创建时间（自动填充）。 */
     @TableField(fill = FieldFill.INSERT)

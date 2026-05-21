@@ -30,7 +30,7 @@ public class SwaggerConfig {
                         .version("${version}")
                         .contact(new Contact()
                                 .name("${company}")
-                                .email("${company}@example.com"))
+                                .email("dev@${company}.com"))
                         .license(new License()
                                 .name("Apache 2.0")
                                 .url("https://www.apache.org/licenses/LICENSE-2.0")));

@@ -63,7 +63,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Result<Void> handleConstraintViolationException(ConstraintViolationException e) {
         log.warn("约束校验失败: {}", e.getMessage());
-        return Result.fail(ErrorCodeEnum.PARAM_ERROR.getCode(), e.getMessage());
+        return Result.fail(ErrorCodeEnum.PARAM_ERROR);
     }
 
     /**
