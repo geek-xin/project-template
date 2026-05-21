@@ -9,7 +9,7 @@
     <requiredProperties>
         <requiredProperty key="company" defaultValue="geek"/>
         <requiredProperty key="entity">
-            <defaultValue>${artifactId.substring(0,1).toUpperCase()}${artifactId.substring(1)}</defaultValue>
+            <defaultValue>${artifactId.replaceAll("-", "").substring(0,1).toUpperCase()}${artifactId.replaceAll("-", "").substring(1)}</defaultValue>
         </requiredProperty>
         <requiredProperty key="tableName">
             <defaultValue>${artifactId}</defaultValue>

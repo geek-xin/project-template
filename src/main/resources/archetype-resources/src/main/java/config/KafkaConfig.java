@@ -26,8 +26,8 @@ import java.util.Map;
 @EnableKafka
 public class KafkaConfig {
 
-    /** Kafka 集群地址（可通过 application.yml 覆盖）。 */
-    @Value("${D}{spring.kafka.bootstrap-servers:localhost:9092}")
+    /** Kafka 集群地址（由 application.yml 的 spring.kafka.bootstrap-servers 提供）。 */
+    @Value("${D}{spring.kafka.bootstrap-servers}")
     private String bootstrapServers;
 
     /**
