@@ -5,6 +5,9 @@
 # =====================================================
 
 spring:
+  autoconfigure:
+    exclude:
+      - org.springdoc.webmvc.ui.SwaggerConfig
   datasource:
     url: ${D}{DB_URL}
     username: ${D}{DB_USERNAME}

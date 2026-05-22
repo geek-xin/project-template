@@ -4,6 +4,8 @@
 <mapper namespace="${package}.web.mapper.${entity}Mapper">
 
     <select id="selectPage" resultType="${package}.web.model.entity.${entity}Entity">
+        -- 注意：自定义 SQL 不会自动应用 @TableLogic，需手动添加 is_deleted 过滤
+        -- 若修改逻辑删除字段名，此处需同步更新
         SELECT * FROM ${tableName}
         WHERE is_deleted = 0
         <if test="keyword != null and keyword.trim() != ''">

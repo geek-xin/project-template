@@ -53,7 +53,8 @@ public class ${entity}Controller {
      */
     @Operation(summary = "更新${entity}")
     @PutMapping("/{id}")
-    public Result<${entity}Vo> update(@PathVariable Long id, @Valid @RequestBody ${entity}Vm vm) {
+    public Result<${entity}Vo> update(@Parameter(description = "主键ID") @PathVariable Long id,
+                                      @Valid @RequestBody ${entity}Vm vm) {
         return Result.success(service.update(id, vm));
     }
 
@@ -65,7 +66,7 @@ public class ${entity}Controller {
      */
     @Operation(summary = "删除${entity}")
     @DeleteMapping("/{id}")
-    public Result<Void> deleteById(@PathVariable Long id) {
+    public Result<Void> deleteById(@Parameter(description = "主键ID") @PathVariable Long id) {
         service.deleteById(id);
         return Result.success();
     }
@@ -78,12 +79,13 @@ public class ${entity}Controller {
      */
     @Operation(summary = "查询${entity}")
     @GetMapping("/{id}")
-    public Result<${entity}Vo> getById(@PathVariable Long id) {
+    public Result<${entity}Vo> getById(@Parameter(description = "主键ID") @PathVariable Long id) {
         return Result.success(service.getById(id));
     }
 
     /**
      * 分页查询${entity}列表。
+     * 注意：defaultValue 与 {@link CommonConstants#DEFAULT_PAGE} / {@link CommonConstants#DEFAULT_SIZE} 保持一致。
      *
      * @param page    页码（从 1 开始，默认 1）
      * @param size    每页记录数（默认 20，最大 100）

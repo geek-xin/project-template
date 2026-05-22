@@ -30,7 +30,7 @@
 
 ```
 src/main/java/${package}/
-├── ${artifactId}Application.java         # Spring Boot 启动类
+├── Application.java                     # Spring Boot 启动类
 ├── config/                               # MyBatis-Plus、Redis、Kafka、Swagger 配置
 ├── common/                               # 公共基础设施
 │   ├── result/Result.java               # 统一响应体

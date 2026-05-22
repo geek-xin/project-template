@@ -57,11 +57,10 @@ public class ${entity}ServiceImpl implements ${entity}Service {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void deleteById(Long id) {
-        ${entity}Entity entity = mapper.selectById(id);
-        if (entity == null) {
+        int affected = mapper.deleteById(id);
+        if (affected == 0) {
             throw new BusinessException(ErrorCodeEnum.NOT_FOUND, "${entity}不存在: id=" + id);
         }
-        mapper.deleteById(id);
         log.info("删除${entity}成功: id={}", id);
     }
 
